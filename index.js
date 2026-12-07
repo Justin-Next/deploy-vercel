@@ -22,8 +22,8 @@ const NEZHA_SERVER = process.env.NEZHA_SERVER || '';
 const NEZHA_KEY = process.env.NEZHA_KEY || '';             
 const DOMAIN = process.env.DOMAIN || 'https://vercel-ip.xxxhub.eu.cc/';    
 const AUTO_ACCESS = process.env.AUTO_ACCESS || false;      
-const SUB_PATH = process.env.SUB_PATH || 'vercel';           
-const NAME = process.env.NAME || 'Vercel';                       
+const SUB_PATH = process.env.SUB_PATH || 'ip';           
+const NAME = process.env.NAME || 'IP';                       
 const PORT = process.env.PORT || 3000;                    
 
 // NZ-Agent
