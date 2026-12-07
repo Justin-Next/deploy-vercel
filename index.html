@@ -1,722 +1,799 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Green Network - Protect Earth</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        :root {
-            --primary: #2e7d32;
-            --secondary: #4caf50;
-            --accent: #8bc34a;
-            --light: #e8f5e9;
-            --dark: #1b5e20;
-            --text: #333333;
-            --white: #ffffff;
-        }
-
-        body {
-            background-color: var(--light);
-            color: var(--text);
-            line-height: 1.6;
-        }
-
-        header {
-            background: linear-gradient(to right, var(--primary), var(--secondary));
-            color: var(--white);
-            padding: 1rem 0;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-        }
-
-        .container {
-            width: 90%;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .nav-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 1.8rem;
-            font-weight: 700;
-        }
-
-        .logo i {
-            font-size: 2rem;
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-        }
-
-        nav ul li {
-            margin-left: 2rem;
-        }
-
-        nav ul li a {
-            color: var(--white);
-            text-decoration: none;
-            font-weight: 500;
-            transition: all 0.3s ease;
-            padding: 0.5rem 0;
-            position: relative;
-        }
-
-        nav ul li a:hover {
-            color: var(--accent);
-        }
-
-        nav ul li a::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background-color: var(--accent);
-            transition: width 0.3s ease;
-        }
-
-        nav ul li a:hover::after {
-            width: 100%;
-        }
-
-        .hero {
-            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.4)), url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2073&q=80');
-            background-size: cover;
-            background-position: center;
-            height: 80vh;
-            display: flex;
-            align-items: center;
-            text-align: center;
-            color: var(--white);
-        }
-
-        .hero-content {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .hero h1 {
-            font-size: 3.5rem;
-            margin-bottom: 1rem;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-        }
-
-        .hero p {
-            font-size: 1.3rem;
-            margin-bottom: 2rem;
-        }
-
-        .btn {
-            display: inline-block;
-            background-color: var(--accent);
-            color: var(--white);
-            padding: 0.8rem 2rem;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            border: none;
-            cursor: pointer;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
-
-        .btn:hover {
-            background-color: var(--primary);
-            transform: translateY(-3px);
-            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
-        }
-
-        section {
-            padding: 5rem 0;
-        }
-
-        .section-title {
-            text-align: center;
-            margin-bottom: 3rem;
-        }
-
-        .section-title h2 {
-            font-size: 2.5rem;
-            color: var(--primary);
-            margin-bottom: 1rem;
-            position: relative;
-            display: inline-block;
-        }
-
-        .section-title h2::after {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 80px;
-            height: 4px;
-            background-color: var(--accent);
-            border-radius: 2px;
-        }
-
-        .section-title p {
-            color: var(--text);
-            max-width: 700px;
-            margin: 0 auto;
-        }
-
-        .about-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-            align-items: center;
-        }
-
-        .about-img {
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-        }
-
-        .about-img img {
-            width: 100%;
-            height: auto;
-            display: block;
-            transition: transform 0.5s ease;
-        }
-
-        .about-img:hover img {
-            transform: scale(1.05);
-        }
-
-        .about-text h3 {
-            font-size: 1.8rem;
-            margin-bottom: 1.5rem;
-            color: var(--dark);
-        }
-
-        .about-text p {
-            margin-bottom: 1.5rem;
-        }
-
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .stat-item {
-            text-align: center;
-            padding: 2rem 1rem;
-            background-color: var(--white);
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            transition: transform 0.3s ease;
-        }
-
-        .stat-item:hover {
-            transform: translateY(-10px);
-        }
-
-        .stat-item i {
-            font-size: 2.5rem;
-            color: var(--primary);
-            margin-bottom: 1rem;
-        }
-
-        .stat-item h3 {
-            font-size: 2.5rem;
-            color: var(--dark);
-            margin-bottom: 0.5rem;
-        }
-
-        .stat-item p {
-            color: var(--text);
-        }
-
-        .initiatives {
-            background-color: var(--white);
-        }
-
-        .initiatives-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-        }
-
-        .initiative-card {
-            background-color: var(--light);
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            transition: transform 0.3s ease;
-        }
-
-        .initiative-card:hover {
-            transform: translateY(-10px);
-        }
-
-        .initiative-img {
-            height: 200px;
-            overflow: hidden;
-        }
-
-        .initiative-img img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-        }
-
-        .initiative-card:hover .initiative-img img {
-            transform: scale(1.1);
-        }
-
-        .initiative-content {
-            padding: 1.5rem;
-        }
-
-        .initiative-content h3 {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            color: var(--dark);
-        }
-
-        .initiative-content p {
-            margin-bottom: 1.5rem;
-        }
-
-        .cta {
-            background: linear-gradient(to right, var(--primary), var(--secondary));
-            color: var(--white);
-            text-align: center;
-            padding: 5rem 0;
-        }
-
-        .cta h2 {
-            font-size: 2.5rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .cta p {
-            font-size: 1.2rem;
-            margin-bottom: 2rem;
-            max-width: 700px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .cta .btn {
-            background-color: var(--white);
-            color: var(--primary);
-        }
-
-        .cta .btn:hover {
-            background-color: var(--accent);
-            color: var(--white);
-        }
-
-        footer {
-            background-color: var(--dark);
-            color: var(--white);
-            padding: 3rem 0 1rem;
-        }
-
-        .footer-content {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 2rem;
-            margin-bottom: 2rem;
-        }
-
-        .footer-column h3 {
-            font-size: 1.3rem;
-            margin-bottom: 1.5rem;
-            position: relative;
-            padding-bottom: 10px;
-        }
-
-        .footer-column h3::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 40px;
-            height: 2px;
-            background-color: var(--accent);
-        }
-
-        .footer-column p {
-            margin-bottom: 1rem;
-        }
-
-        .footer-links {
-            list-style: none;
-        }
-
-        .footer-links li {
-            margin-bottom: 0.8rem;
-        }
-
-        .footer-links li a {
-            color: var(--light);
-            text-decoration: none;
-            transition: all 0.3s ease;
-        }
-
-        .footer-links li a:hover {
-            color: var(--accent);
-            padding-left: 5px;
-        }
-
-        .social-links {
-            display: flex;
-            gap: 1rem;
-        }
-
-        .social-links a {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 40px;
-            height: 40px;
-            background-color: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            color: var(--white);
-            text-decoration: none;
-            transition: all 0.3s ease;
-        }
-
-        .social-links a:hover {
-            background-color: var(--accent);
-            transform: translateY(-5px);
-        }
-
-        .copyright {
-            text-align: center;
-            padding-top: 2rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .mobile-menu {
-            display: none;
-            font-size: 1.5rem;
-            cursor: pointer;
-        }
-
-        @media (max-width: 992px) {
-            .about-content {
-                grid-template-columns: 1fr;
-            }
-            
-            .initiatives-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            
-            .footer-content {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            
-            .stats {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-            
-            .hero p {
-                font-size: 1.1rem;
-            }
-            
-            nav ul {
-                display: none;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                width: 100%;
-                background-color: var(--primary);
-                flex-direction: column;
-                padding: 1rem 0;
-                text-align: center;
-                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
-            }
-            
-            nav ul.active {
-                display: flex;
-            }
-            
-            nav ul li {
-                margin: 0;
-                padding: 0.8rem 0;
-            }
-            
-            .mobile-menu {
-                display: block;
-            }
-            
-            .initiatives-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .footer-content {
-                grid-template-columns: 1fr;
-            }
-            
-            .stats {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        /* Animation for stats counter */
-        .counter {
-            transition: all 0.5s ease;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>经典霓虹贪吃蛇 | Cyber Snake</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Phosphor Icons for arcade style icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      background-color: #0b0f19;
+    }
+
+    .font-arcade {
+      font-family: 'Chakra Petch', monospace, sans-serif;
+    }
+
+    /* Glow & Glass Utilities */
+    .neon-border {
+      box-shadow: 0 0 15px rgba(16, 185, 129, 0.25), inset 0 0 15px rgba(16, 185, 129, 0.15);
+    }
+    .neon-text-green {
+      text-shadow: 0 0 8px rgba(52, 211, 153, 0.6);
+    }
+    .neon-text-amber {
+      text-shadow: 0 0 8px rgba(251, 191, 36, 0.6);
+    }
+    .neon-text-rose {
+      text-shadow: 0 0 10px rgba(244, 63, 94, 0.8);
+    }
+
+    /* Directional Touch Pad styling */
+    .dpad-btn {
+      transition: all 0.1s ease;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(71, 85, 105, 0.5);
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+    .dpad-btn:active {
+      transform: scale(0.92);
+      background: rgba(16, 185, 129, 0.4);
+      border-color: rgba(52, 211, 153, 0.8);
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.6);
+    }
+
+    /* Canvas styling */
+    canvas {
+      display: block;
+      image-rendering: auto;
+      touch-action: none;
+    }
+  </style>
 </head>
-<body>
-    <!-- Header -->
-    <header>
-        <div class="container nav-container">
-            <div class="logo">
-                <i class="fas fa-seedling"></i>
-                <span>Green Network</span>
-            </div>
-            <nav>
-                <div class="mobile-menu">
-                    <i class="fas fa-bars"></i>
-                </div>
-                <ul>
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#initiatives">Initiatives</a></li>
-                    <li><a href="#get-involved">Get Involved</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-            </nav>
+<body class="min-h-screen text-slate-100 flex flex-col items-center justify-between p-2 sm:p-4 overflow-x-hidden selection:bg-emerald-500 selection:text-black">
+
+  <!-- Background Ambient Glows -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none -z-10">
+    <div class="absolute -top-32 -left-32 w-96 h-96 bg-emerald-600/15 rounded-full blur-3xl"></div>
+    <div class="absolute -bottom-32 -right-32 w-96 h-96 bg-cyan-600/15 rounded-full blur-3xl"></div>
+  </div>
+
+  <!-- Header & Scoreboard -->
+  <header class="w-full max-w-lg mb-2 sm:mb-3">
+    <div class="flex items-center justify-between px-2 py-1">
+      <div class="flex items-center space-x-2">
+        <div class="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
+          <i class="ph-bold ph-game-controller text-xl"></i>
         </div>
-    </header>
-
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <div class="container hero-content">
-            <h1>Protect Our Planet, Preserve Our Future</h1>
-            <p>Join the global movement to create a sustainable world through conservation, education, and community action.</p>
-            <a href="#get-involved" class="btn">Join Our Network</a>
+        <div>
+          <h1 class="font-arcade text-lg sm:text-xl font-bold tracking-wider text-emerald-400 neon-text-green uppercase">
+            Cyber Snake
+          </h1>
+          <p class="text-[10px] text-slate-400 font-mono tracking-tight">CLASSIC RETRO REVIVAL</p>
         </div>
-    </section>
+      </div>
 
-    <!-- About Section -->
-    <section id="about">
-        <div class="container">
-            <div class="section-title">
-                <h2>About Green Network</h2>
-                <p>We are a global community dedicated to environmental protection and sustainable development.</p>
-            </div>
-            <div class="about-content">
-                <div class="about-img">
-                    <img src="https://images.unsplash.com/photo-1507591064344-4c6ce005b128?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Team planting trees">
-                </div>
-                <div class="about-text">
-                    <h3>Our Mission</h3>
-                    <p>Green Network is committed to creating a sustainable future by protecting natural ecosystems, promoting renewable energy, and empowering communities to take environmental action.</p>
-                    <p>Founded in 2010, we've grown from a small grassroots organization to an international network with over 50,000 members across 120 countries.</p>
-                    <p>Our approach combines scientific research, community engagement, and policy advocacy to address the most pressing environmental challenges of our time.</p>
-                    <a href="#" class="btn">Learn More</a>
-                </div>
-            </div>
-            <div class="stats">
-                <div class="stat-item">
-                    <i class="fas fa-tree"></i>
-                    <h3 class="counter" data-target="2500000">0</h3>
-                    <p>Trees Planted</p>
-                </div>
-                <div class="stat-item">
-                    <i class="fas fa-users"></i>
-                    <h3 class="counter" data-target="50000">0</h3>
-                    <p>Active Members</p>
-                </div>
-                <div class="stat-item">
-                    <i class="fas fa-globe-americas"></i>
-                    <h3 class="counter" data-target="120">0</h3>
-                    <p>Countries Reached</p>
-                </div>
-                <div class="stat-item">
-                    <i class="fas fa-recycle"></i>
-                    <h3 class="counter" data-target="1500">0</h3>
-                    <p>Cleanup Projects</p>
-                </div>
-            </div>
+      <!-- Quick Action Toolbar -->
+      <div class="flex items-center space-x-2">
+        <button id="soundToggleBtn" class="p-2 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-300 transition-colors" title="音效开关">
+          <i id="soundIcon" class="ph-bold ph-speaker-high text-lg"></i>
+        </button>
+        <button id="pauseBtn" class="px-3 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-300 text-sm font-arcade flex items-center space-x-1 transition-colors">
+          <i id="pauseIcon" class="ph-bold ph-pause"></i>
+          <span id="pauseText">暂停</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Live Stat Dashboard -->
+    <div class="grid grid-cols-3 gap-2 mt-2">
+      <!-- Current Score -->
+      <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-2.5 flex flex-col items-center shadow-inner">
+        <span class="text-[11px] font-semibold text-slate-400 tracking-wider">当前得分</span>
+        <span id="scoreVal" class="font-arcade text-2xl font-bold text-emerald-400 neon-text-green">0</span>
+      </div>
+      <!-- High Score -->
+      <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-2.5 flex flex-col items-center shadow-inner">
+        <span class="text-[11px] font-semibold text-slate-400 tracking-wider">最高纪录</span>
+        <span id="highScoreVal" class="font-arcade text-2xl font-bold text-amber-400 neon-text-amber">0</span>
+      </div>
+      <!-- Speed / Difficulty -->
+      <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-2.5 flex flex-col items-center shadow-inner">
+        <span class="text-[11px] font-semibold text-slate-400 tracking-wider">难度等级</span>
+        <select id="difficultySelect" class="bg-transparent text-cyan-400 font-arcade text-sm font-bold text-center outline-none cursor-pointer mt-1">
+          <option value="easy" class="bg-slate-900 text-slate-200">休闲 (低速)</option>
+          <option value="normal" class="bg-slate-900 text-slate-200" selected>经典 (中速)</option>
+          <option value="hard" class="bg-slate-900 text-slate-200">硬核 (高速)</option>
+          <option value="insane" class="bg-slate-900 text-slate-200">极速 (疯狂)</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <!-- Canvas Container with Interactive Overlay Screens -->
+  <main class="relative w-full max-w-lg aspect-square flex items-center justify-center">
+    <div class="w-full h-full rounded-2xl overflow-hidden border-2 border-slate-800/80 bg-slate-950/90 shadow-2xl relative flex items-center justify-center neon-border">
+      <!-- Main Game Canvas -->
+      <canvas id="gameCanvas" class="w-full h-full block"></canvas>
+
+      <!-- Overlay Screen (Start / Game Over / Pause) -->
+      <div id="gameOverlay" class="absolute inset-0 bg-slate-950/85 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center z-20 transition-all duration-300">
+        <div id="overlayContent" class="flex flex-col items-center max-w-xs">
+          <!-- Animated Icon -->
+          <div id="overlayIconWrap" class="w-16 h-16 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-4 animate-bounce">
+            <i id="overlayIcon" class="ph-bold ph-play text-3xl"></i>
+          </div>
+
+          <h2 id="overlayTitle" class="font-arcade text-2xl sm:text-3xl font-bold text-white mb-2">
+            准备开始
+          </h2>
+          <p id="overlayDesc" class="text-xs sm:text-sm text-slate-400 mb-6 leading-relaxed">
+            使用键盘方向键或 WASD 操控方向，手机可直接滑动屏幕或使用下方虚拟按键。
+          </p>
+
+          <!-- Action Button -->
+          <button id="primaryActionBtn" class="w-full py-3.5 px-6 rounded-xl font-arcade font-bold tracking-wide text-sm bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 shadow-lg shadow-emerald-500/30 hover:shadow-emerald-500/50 active:scale-95 transition-all">
+            开始游戏 (SPACE)
+          </button>
         </div>
-    </section>
+      </div>
+    </div>
+  </main>
 
-    <!-- Initiatives Section -->
-    <section class="initiatives" id="initiatives">
-        <div class="container">
-            <div class="section-title">
-                <h2>Our Initiatives</h2>
-                <p>Discover the key programs and projects we're implementing to protect our planet.</p>
-            </div>
-            <div class="initiatives-grid">
-                <div class="initiative-card">
-                    <div class="initiative-img">
-                        <img src="https://dialogue.earth/content/uploads/2021/04/lessons-from-the-rush-to-reforest-china-dialogue-2400x1599.jpg" alt="Reforestation">
-                    </div>
-                    <div class="initiative-content">
-                        <h3>Global Reforestation</h3>
-                        <p>Planting millions of trees worldwide to restore ecosystems, combat climate change, and protect biodiversity.</p>
-                        <a href="#" class="btn">Learn More</a>
-                    </div>
-                </div>
-                <div class="initiative-card">
-                    <div class="initiative-img">
-                        <img src="https://images.unsplash.com/photo-1621451537084-482c73073a0f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80" alt="Ocean Conservation">
-                    </div>
-                    <div class="initiative-content">
-                        <h3>Ocean Conservation</h3>
-                        <p>Protecting marine ecosystems, reducing plastic pollution, and promoting sustainable fishing practices.</p>
-                        <a href="#" class="btn">Learn More</a>
-                    </div>
-                </div>
-                <div class="initiative-card">
-                    <div class="initiative-img">
-                        <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2072&q=80" alt="Renewable Energy">
-                    </div>
-                    <div class="initiative-content">
-                        <h3>Renewable Energy</h3>
-                        <p>Promoting solar, wind, and other clean energy sources to reduce dependence on fossil fuels.</p>
-                        <a href="#" class="btn">Learn More</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+  <!-- Mobile On-Screen Virtual Controls -->
+  <section class="w-full max-w-lg mt-3 sm:mt-4 flex flex-col items-center">
+    <!-- Touch D-Pad Layout -->
+    <div class="grid grid-cols-3 gap-2 w-52 h-44 sm:w-56 sm:h-48">
+      <div></div>
+      <button data-dir="UP" class="dpad-btn rounded-xl flex items-center justify-center text-slate-200">
+        <i class="ph-bold ph-caret-up text-3xl"></i>
+      </button>
+      <div></div>
 
-    <!-- CTA Section -->
-    <section class="cta" id="get-involved">
-        <div class="container">
-            <h2>Join Our Global Movement</h2>
-            <p>Together, we can create a sustainable future for generations to come. Every action counts, no matter how small.</p>
-            <a href="#" class="btn">Become a Member</a>
-        </div>
-    </section>
+      <button data-dir="LEFT" class="dpad-btn rounded-xl flex items-center justify-center text-slate-200">
+        <i class="ph-bold ph-caret-left text-3xl"></i>
+      </button>
+      <div class="flex items-center justify-center">
+        <div class="w-3 h-3 rounded-full bg-slate-700/60 border border-slate-600"></div>
+      </div>
+      <button data-dir="RIGHT" class="dpad-btn rounded-xl flex items-center justify-center text-slate-200">
+        <i class="ph-bold ph-caret-right text-3xl"></i>
+      </button>
 
-    <!-- Footer -->
-    <footer id="contact">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-column">
-                    <h3>Green Network</h3>
-                    <p>We are dedicated to protecting our planet through collaborative action, education, and sustainable solutions.</p>
-                    <div class="social-links">
-                        <a href="#"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#"><i class="fab fa-twitter"></i></a>
-                        <a href="#"><i class="fab fa-instagram"></i></a>
-                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                    </div>
-                </div>
-                <div class="footer-column">
-                    <h3>Quick Links</h3>
-                    <ul class="footer-links">
-                        <li><a href="#home">Home</a></li>
-                        <li><a href="#about">About Us</a></li>
-                        <li><a href="#initiatives">Initiatives</a></li>
-                        <li><a href="#get-involved">Get Involved</a></li>
-                        <li><a href="#contact">Contact</a></li>
-                    </ul>
-                </div>
-                <div class="footer-column">
-                    <h3>Our Programs</h3>
-                    <ul class="footer-links">
-                        <li><a href="#">Reforestation</a></li>
-                        <li><a href="#">Ocean Cleanup</a></li>
-                        <li><a href="#">Wildlife Protection</a></li>
-                        <li><a href="#">Climate Education</a></li>
-                        <li><a href="#">Sustainable Agriculture</a></li>
-                    </ul>
-                </div>
-                <div class="footer-column">
-                    <h3>Contact Us</h3>
-                    <p><i class="fas fa-map-marker-alt"></i> Copper Creek Drive, New York</p>
-                    <p><i class="fas fa-phone"></i> +1 (312) 171-0771</p>
-                    <p><i class="fas fa-envelope"></i> support@greennetwork.org</p>
-                </div>
-            </div>
-            <div class="copyright">
-                <p>&copy; 2025 Green Network. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
+      <div></div>
+      <button data-dir="DOWN" class="dpad-btn rounded-xl flex items-center justify-center text-slate-200">
+        <i class="ph-bold ph-caret-down text-3xl"></i>
+      </button>
+      <div></div>
+    </div>
 
-    <script>
-        // Mobile Menu Toggle
-        document.querySelector('.mobile-menu').addEventListener('click', function() {
-            document.querySelector('nav ul').classList.toggle('active');
-        });
+    <!-- Instruction Footer -->
+    <div class="mt-2 text-center text-[11px] text-slate-500 font-mono tracking-tight flex items-center gap-3">
+      <span><kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">WASD</kbd> / 方向键移动</span>
+      <span><kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">空格</kbd> 暂停/开始</span>
+    </div>
+  </section>
 
-        // Counter Animation
-        function animateCounters() {
-            const counters = document.querySelectorAll('.counter');
-            const speed = 200; // The lower the slower
-            
-            counters.forEach(counter => {
-                const target = +counter.getAttribute('data-target');
-                const count = +counter.innerText;
-                
-                const inc = target / speed;
-                
-                if(count < target) {
-                    counter.innerText = Math.ceil(count + inc);
-                    setTimeout(animateCounters, 1);
-                } else {
-                    counter.innerText = target;
-                }
-            });
+  <!-- Script Logic -->
+  <script>
+    /**
+     * Cyber Snake - Pure JavaScript Game Engine
+     */
+    document.addEventListener('DOMContentLoaded', () => {
+      // Configuration & Constants
+      const GRID_SIZE = 22; // 22 x 22 grid units
+      const SPEEDS = {
+        easy: 140,
+        normal: 100,
+        hard: 70,
+        insane: 45
+      };
+
+      // Game States
+      const STATE = {
+        IDLE: 'IDLE',
+        RUNNING: 'RUNNING',
+        PAUSED: 'PAUSED',
+        GAMEOVER: 'GAMEOVER'
+      };
+
+      let currentState = STATE.IDLE;
+      let score = 0;
+      let highScore = parseInt(localStorage.getItem('cyber_snake_highscore') || '0', 10);
+      let selectedDifficulty = 'normal';
+      let soundEnabled = true;
+
+      // Canvas setup
+      const canvas = document.getElementById('gameCanvas');
+      const ctx = canvas.getContext('2d');
+      let cellSize = 0;
+
+      // Snake & Food state
+      let snake = [];
+      let direction = { x: 1, y: 0 };
+      let nextDirection = { x: 1, y: 0 };
+      let food = { x: 0, y: 0, type: 'normal' }; // normal or bonus
+      let foodPulseAngle = 0;
+      let particles = [];
+      let lastRenderTime = 0;
+      let gameInterval = null;
+
+      // UI Elements
+      const scoreVal = document.getElementById('scoreVal');
+      const highScoreVal = document.getElementById('highScoreVal');
+      const difficultySelect = document.getElementById('difficultySelect');
+      const pauseBtn = document.getElementById('pauseBtn');
+      const pauseIcon = document.getElementById('pauseIcon');
+      const pauseText = document.getElementById('pauseText');
+      const soundToggleBtn = document.getElementById('soundToggleBtn');
+      const soundIcon = document.getElementById('soundIcon');
+      const gameOverlay = document.getElementById('gameOverlay');
+      const overlayTitle = document.getElementById('overlayTitle');
+      const overlayDesc = document.getElementById('overlayDesc');
+      const overlayIcon = document.getElementById('overlayIcon');
+      const overlayIconWrap = document.getElementById('overlayIconWrap');
+      const primaryActionBtn = document.getElementById('primaryActionBtn');
+
+      // Initialize UI values
+      highScoreVal.textContent = highScore;
+
+      // Web Audio API Synthesizer (Zero external dependencies)
+      let audioCtx = null;
+      function initAudio() {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) {
+            audioCtx = new AudioContextClass();
+          }
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+      }
+
+      function playSound(type) {
+        if (!soundEnabled) return;
+        try {
+          initAudio();
+          if (!audioCtx) return;
+
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          if (type === 'eat') {
+            // Bright synth chirp
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(440, now);
+            osc.frequency.exponentialRampToValueAtTime(880, now + 0.1);
+            gain.gain.setValueAtTime(0.2, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+            osc.start(now);
+            osc.stop(now + 0.12);
+          } else if (type === 'turn') {
+            // Subtle click
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(220, now);
+            gain.gain.setValueAtTime(0.03, now);
+            gain.gain.linearRampToValueAtTime(0.001, now + 0.04);
+            osc.start(now);
+            osc.stop(now + 0.04);
+          } else if (type === 'die') {
+            // Low retro thud
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(260, now);
+            osc.frequency.exponentialRampToValueAtTime(40, now + 0.4);
+            gain.gain.setValueAtTime(0.3, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+            osc.start(now);
+            osc.stop(now + 0.4);
+          }
+        } catch (e) {
+          // Audio play failed or not allowed yet
+        }
+      }
+
+      // Responsive Canvas Resizing
+      function resizeCanvas() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const displayWidth = Math.floor(rect.width);
+        const displayHeight = Math.floor(rect.height);
+
+        // Account for Retina displays
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = displayWidth * dpr;
+        canvas.height = displayHeight * dpr;
+        ctx.resetTransform?.();
+        ctx.scale(dpr, dpr);
+
+        cellSize = displayWidth / GRID_SIZE;
+        render();
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+
+      // Particle System for Eat Explosions
+      function createFoodParticles(x, y, color = '#10B981') {
+        const particleCount = 14;
+        for (let i = 0; i < particleCount; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = Math.random() * 3 + 1.5;
+          particles.push({
+            x: (x + 0.5) * cellSize,
+            y: (y + 0.5) * cellSize,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            radius: Math.random() * 3 + 1.5,
+            color: color,
+            alpha: 1,
+            decay: Math.random() * 0.04 + 0.03
+          });
+        }
+      }
+
+      function updateAndDrawParticles() {
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.alpha -= p.decay;
+
+          if (p.alpha <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          ctx.save();
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      // Initialize or Reset Game State
+      function resetGame() {
+        snake = [
+          { x: 5, y: 10 },
+          { x: 4, y: 10 },
+          { x: 3, y: 10 }
+        ];
+        direction = { x: 1, y: 0 };
+        nextDirection = { x: 1, y: 0 };
+        score = 0;
+        scoreVal.textContent = '0';
+        particles = [];
+        spawnFood();
+      }
+
+      // Spawn Food avoiding snake body
+      function spawnFood() {
+        let valid = false;
+        let newX, newY;
+        while (!valid) {
+          newX = Math.floor(Math.random() * GRID_SIZE);
+          newY = Math.floor(Math.random() * GRID_SIZE);
+          valid = !snake.some(segment => segment.x === newX && segment.y === newY);
+        }
+        // 15% chance to generate a special golden apple
+        const isBonus = Math.random() < 0.15;
+        food = {
+          x: newX,
+          y: newY,
+          type: isBonus ? 'bonus' : 'normal'
+        };
+      }
+
+      // Game Loop Step
+      function gameStep() {
+        if (currentState !== STATE.RUNNING) return;
+
+        // Apply updated direction
+        direction = { ...nextDirection };
+
+        // Head target coordinate
+        const head = {
+          x: snake[0].x + direction.x,
+          y: snake[0].y + direction.y
+        };
+
+        // Wall Collision Check (Bounded grid mode)
+        if (head.x < 0 || head.x >= GRID_SIZE || head.y < 0 || head.y >= GRID_SIZE) {
+          handleGameOver();
+          return;
         }
 
-        // Initialize counters when page loads
-        window.addEventListener('load', animateCounters);
+        // Self-collision Check
+        if (snake.some(segment => segment.x === head.x && segment.y === head.y)) {
+          handleGameOver();
+          return;
+        }
 
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                
-                const targetId = this.getAttribute('href');
-                if(targetId === '#') return;
-                
-                const targetElement = document.querySelector(targetId);
-                if(targetElement) {
-                    window.scrollTo({
-                        top: targetElement.offsetTop - 80,
-                        behavior: 'smooth'
-                    });
-                    
-                    document.querySelector('nav ul').classList.remove('active');
-                }
-            });
-        });
-    </script>
+        // Move Snake forward
+        snake.unshift(head);
+
+        // Food collision
+        if (head.x === food.x && head.y === food.y) {
+          const pointsEarned = food.type === 'bonus' ? 30 : 10;
+          score += pointsEarned;
+          scoreVal.textContent = score;
+
+          if (score > highScore) {
+            highScore = score;
+            highScoreVal.textContent = highScore;
+            localStorage.setItem('cyber_snake_highscore', highScore.toString());
+          }
+
+          createFoodParticles(food.x, food.y, food.type === 'bonus' ? '#FBBF24' : '#10B981');
+          playSound('eat');
+          spawnFood();
+        } else {
+          // Normal step: remove tail segment
+          snake.pop();
+        }
+      }
+
+      // Main Graphics Rendering
+      function render() {
+        const width = canvas.width / (window.devicePixelRatio || 1);
+        const height = canvas.height / (window.devicePixelRatio || 1);
+
+        if (width <= 0 || height <= 0 || cellSize <= 0) return;
+
+        // Clear canvas
+        ctx.fillStyle = '#090d16';
+        ctx.fillRect(0, 0, width, height);
+
+        // Draw Subtle Grid Background
+        ctx.strokeStyle = 'rgba(30, 41, 59, 0.4)';
+        ctx.lineWidth = 1;
+        for (let i = 0; i <= GRID_SIZE; i++) {
+          const pos = Math.floor(i * cellSize) + 0.5;
+          // Vertical lines
+          ctx.beginPath();
+          ctx.moveTo(pos, 0);
+          ctx.lineTo(pos, height);
+          ctx.stroke();
+
+          // Horizontal lines
+          ctx.beginPath();
+          ctx.moveTo(0, pos);
+          ctx.lineTo(width, pos);
+          ctx.stroke();
+        }
+
+        // Draw Food
+        foodPulseAngle += 0.08;
+        const pulse = Math.sin(foodPulseAngle) * 0.15 + 0.85;
+        const foodCenterX = (food.x + 0.5) * cellSize;
+        const foodCenterY = (food.y + 0.5) * cellSize;
+        const baseRadius = (cellSize / 2) * 0.72;
+
+        ctx.save();
+        if (food.type === 'bonus') {
+          // Golden bonus glow
+          ctx.shadowColor = '#F59E0B';
+          ctx.shadowBlur = 16;
+          ctx.fillStyle = '#FBBF24';
+        } else {
+          // Emerald glow
+          ctx.shadowColor = '#10B981';
+          ctx.shadowBlur = 12;
+          ctx.fillStyle = '#34D399';
+        }
+        ctx.beginPath();
+        ctx.arc(foodCenterX, foodCenterY, baseRadius * pulse, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Inner highlight
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.arc(foodCenterX - baseRadius * 0.28, foodCenterY - baseRadius * 0.28, baseRadius * 0.25 * pulse, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // Draw Particles
+        updateAndDrawParticles();
+
+        // Draw Snake
+        if (snake.length > 0) {
+          for (let i = snake.length - 1; i >= 0; i--) {
+            const segment = snake[i];
+            const segX = segment.x * cellSize;
+            const segY = segment.y * cellSize;
+            const isHead = i === 0;
+
+            ctx.save();
+            if (isHead) {
+              // Glowing Snake Head
+              ctx.shadowColor = '#34D399';
+              ctx.shadowBlur = 14;
+              ctx.fillStyle = '#10B981';
+
+              // Rounded rectangle for head
+              roundRect(ctx, segX + 1.5, segY + 1.5, cellSize - 3, cellSize - 3, 6);
+              ctx.fill();
+
+              // Snake Eyes
+              ctx.fillStyle = '#064E3B';
+              const eyeOffset = cellSize * 0.28;
+              const eyeRadius = cellSize * 0.1;
+
+              let eye1 = { x: segX + cellSize / 2, y: segY + cellSize / 2 };
+              let eye2 = { x: segX + cellSize / 2, y: segY + cellSize / 2 };
+
+              if (direction.x === 1) { // Moving Right
+                eye1 = { x: segX + cellSize * 0.7, y: segY + cellSize * 0.3 };
+                eye2 = { x: segX + cellSize * 0.7, y: segY + cellSize * 0.7 };
+              } else if (direction.x === -1) { // Moving Left
+                eye1 = { x: segX + cellSize * 0.3, y: segY + cellSize * 0.3 };
+                eye2 = { x: segX + cellSize * 0.3, y: segY + cellSize * 0.7 };
+              } else if (direction.y === -1) { // Moving Up
+                eye1 = { x: segX + cellSize * 0.3, y: segY + cellSize * 0.3 };
+                eye2 = { x: segX + cellSize * 0.7, y: segY + cellSize * 0.3 };
+              } else if (direction.y === 1) { // Moving Down
+                eye1 = { x: segX + cellSize * 0.3, y: segY + cellSize * 0.7 };
+                eye2 = { x: segX + cellSize * 0.7, y: segY + cellSize * 0.7 };
+              }
+
+              ctx.beginPath();
+              ctx.arc(eye1.x, eye1.y, eyeRadius, 0, Math.PI * 2);
+              ctx.arc(eye2.x, eye2.y, eyeRadius, 0, Math.PI * 2);
+              ctx.fill();
+            } else {
+              // Body gradient fade towards tail
+              const progress = 1 - (i / snake.length) * 0.6;
+              ctx.fillStyle = `rgba(16, 185, 129, ${progress.toFixed(2)})`;
+              roundRect(ctx, segX + 2, segY + 2, cellSize - 4, cellSize - 4, 4);
+              ctx.fill();
+            }
+            ctx.restore();
+          }
+        }
+      }
+
+      // Helper for drawing rounded boxes
+      function roundRect(ctx, x, y, width, height, radius) {
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.lineTo(x + width - radius, y);
+        ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+        ctx.lineTo(x + width, y + height - radius);
+        ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+        ctx.lineTo(x + radius, y + height);
+        ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+        ctx.lineTo(x, y + radius);
+        ctx.quadraticCurveTo(x, y, x + radius, y);
+        ctx.closePath();
+      }
+
+      // Game Loop
+      function loop(timestamp) {
+        const interval = SPEEDS[selectedDifficulty] || 100;
+        if (!lastRenderTime) lastRenderTime = timestamp;
+
+        const progress = timestamp - lastRenderTime;
+        if (progress >= interval) {
+          gameStep();
+          lastRenderTime = timestamp;
+        }
+
+        render();
+
+        if (currentState === STATE.RUNNING || currentState === STATE.PAUSED || particles.length > 0) {
+          requestAnimationFrame(loop);
+        }
+      }
+
+      // Start Game
+      function startGame() {
+        initAudio();
+        resetGame();
+        currentState = STATE.RUNNING;
+        gameOverlay.classList.add('hidden');
+        pauseBtn.disabled = false;
+        pauseText.textContent = '暂停';
+        pauseIcon.className = 'ph-bold ph-pause';
+        lastRenderTime = 0;
+        requestAnimationFrame(loop);
+      }
+
+      // Pause / Resume Game
+      function togglePause() {
+        if (currentState === STATE.RUNNING) {
+          currentState = STATE.PAUSED;
+          pauseText.textContent = '继续';
+          pauseIcon.className = 'ph-bold ph-play';
+
+          // Show pause modal
+          overlayTitle.textContent = '游戏暂停';
+          overlayDesc.textContent = '按下空格或点击下方按钮恢复冒险';
+          overlayIcon.className = 'ph-bold ph-pause text-3xl';
+          overlayIconWrap.className = 'w-16 h-16 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 mb-4';
+          primaryActionBtn.textContent = '继续游戏';
+          gameOverlay.classList.remove('hidden');
+        } else if (currentState === STATE.PAUSED) {
+          currentState = STATE.RUNNING;
+          pauseText.textContent = '暂停';
+          pauseIcon.className = 'ph-bold ph-pause';
+          gameOverlay.classList.add('hidden');
+          lastRenderTime = 0;
+          requestAnimationFrame(loop);
+        }
+      }
+
+      // Handle Game Over
+      function handleGameOver() {
+        currentState = STATE.GAMEOVER;
+        playSound('die');
+
+        overlayTitle.textContent = '游戏结束';
+        overlayTitle.className = 'font-arcade text-3xl font-bold text-rose-500 neon-text-rose mb-2';
+        overlayDesc.innerHTML = `本次得分: <strong class="text-white text-base">${score}</strong> | 历史最高: <strong class="text-amber-400 text-base">${highScore}</strong>`;
+        overlayIcon.className = 'ph-bold ph-skull text-3xl';
+        overlayIconWrap.className = 'w-16 h-16 rounded-2xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400 mb-4';
+        primaryActionBtn.textContent = '再来一局 (SPACE)';
+        gameOverlay.classList.remove('hidden');
+      }
+
+      // Direction input handling
+      function handleDirectionChange(newDir) {
+        if (currentState !== STATE.RUNNING) return;
+
+        // Prevent opposite reversal
+        if (newDir.x + direction.x === 0 && newDir.y + direction.y === 0) {
+          return;
+        }
+
+        if (nextDirection.x !== newDir.x || nextDirection.y !== newDir.y) {
+          playSound('turn');
+        }
+        nextDirection = newDir;
+      }
+
+      // Keyboard Controls
+      window.addEventListener('keydown', (e) => {
+        // Spacebar handles Pause/Start
+        if (e.code === 'Space') {
+          e.preventDefault();
+          if (currentState === STATE.IDLE || currentState === STATE.GAMEOVER) {
+            startGame();
+          } else {
+            togglePause();
+          }
+          return;
+        }
+
+        switch (e.key) {
+          case 'ArrowUp':
+          case 'w':
+          case 'W':
+            e.preventDefault();
+            handleDirectionChange({ x: 0, y: -1 });
+            break;
+          case 'ArrowDown':
+          case 's':
+          case 'S':
+            e.preventDefault();
+            handleDirectionChange({ x: 0, y: 1 });
+            break;
+          case 'ArrowLeft':
+          case 'a':
+          case 'A':
+            e.preventDefault();
+            handleDirectionChange({ x: -1, y: 0 });
+            break;
+          case 'ArrowRight':
+          case 'd':
+          case 'D':
+            e.preventDefault();
+            handleDirectionChange({ x: 1, y: 0 });
+            break;
+        }
+      });
+
+      // Virtual D-Pad Touch Listeners
+      document.querySelectorAll('[data-dir]').forEach((btn) => {
+        const dirType = btn.getAttribute('data-dir');
+        const triggerDir = (e) => {
+          e.preventDefault();
+          if (currentState !== STATE.RUNNING) return;
+          if (dirType === 'UP') handleDirectionChange({ x: 0, y: -1 });
+          if (dirType === 'DOWN') handleDirectionChange({ x: 0, y: 1 });
+          if (dirType === 'LEFT') handleDirectionChange({ x: -1, y: 0 });
+          if (dirType === 'RIGHT') handleDirectionChange({ x: 1, y: 0 });
+        };
+
+        btn.addEventListener('touchstart', triggerDir, { passive: false });
+        btn.addEventListener('mousedown', triggerDir);
+      });
+
+      // Swipe Gestures Support on Canvas
+      let touchStartX = 0;
+      let touchStartY = 0;
+
+      canvas.addEventListener('touchstart', (e) => {
+        if (e.touches.length > 0) {
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+        }
+      }, { passive: true });
+
+      canvas.addEventListener('touchend', (e) => {
+        if (currentState !== STATE.RUNNING) return;
+        if (e.changedTouches.length === 0) return;
+
+        const touchEndX = e.changedTouches[0].clientX;
+        const touchEndY = e.changedTouches[0].clientY;
+
+        const dx = touchEndX - touchStartX;
+        const dy = touchEndY - touchStartY;
+        const absX = Math.abs(dx);
+        const absY = Math.abs(dy);
+
+        // Minimum swipe threshold
+        if (Math.max(absX, absY) > 25) {
+          if (absX > absY) {
+            // Horizontal swipe
+            handleDirectionChange(dx > 0 ? { x: 1, y: 0 } : { x: -1, y: 0 });
+          } else {
+            // Vertical swipe
+            handleDirectionChange(dy > 0 ? { x: 0, y: 1 } : { x: 0, y: -1 });
+          }
+        }
+      }, { passive: true });
+
+      // Button Event Listeners
+      primaryActionBtn.addEventListener('click', () => {
+        if (currentState === STATE.PAUSED) {
+          togglePause();
+        } else {
+          startGame();
+        }
+      });
+
+      pauseBtn.addEventListener('click', () => {
+        if (currentState === STATE.RUNNING || currentState === STATE.PAUSED) {
+          togglePause();
+        }
+      });
+
+      // Difficulty Selector
+      difficultySelect.addEventListener('change', (e) => {
+        selectedDifficulty = e.target.value;
+      });
+
+      // Sound Toggle
+      soundToggleBtn.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        if (soundEnabled) {
+          soundIcon.className = 'ph-bold ph-speaker-high text-lg';
+          soundToggleBtn.classList.remove('text-slate-500');
+          soundToggleBtn.classList.add('text-slate-300');
+          initAudio();
+        } else {
+          soundIcon.className = 'ph-bold ph-speaker-slash text-lg';
+          soundToggleBtn.classList.remove('text-slate-300');
+          soundToggleBtn.classList.add('text-slate-500');
+        }
+      });
+
+      // Initial Canvas Fit & Setup
+      resizeCanvas();
+    });
+  </script>
 </body>
-
 </html>
